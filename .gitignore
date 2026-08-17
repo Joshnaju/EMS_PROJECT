@@ -1,0 +1,39 @@
+# =========================
+# Django / Python
+# =========================
+
+# Virtual environment
+DJANGO_EMS_RESTAPI/myvirtualenv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+*.env
+
+# SQLite database
+*.sqlite3
+
+# =========================
+# React / Node
+# =========================
+
+# Dependencies
+EMS_REACT_FRONTEND/ems-frontend/node_modules/
+
+# Build output
+EMS_REACT_FRONTEND/ems-frontend/dist/
+
+# Environment files
+EMS_REACT_FRONTEND/ems-frontend/.env
+EMS_REACT_FRONTEND/ems-frontend/.env.*
+
+# =========================
+# General
+# =========================
+
+*.log
+.DS_Store
+Thumbs.db
