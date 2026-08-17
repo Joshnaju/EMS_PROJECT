@@ -108,19 +108,19 @@ class EmployeeViewSet(viewsets.ModelViewSet):
     #add search functionality for employee
     filter_backends = [filters.SearchFilter]
     search_fields = ['EmployeeName','Designation']
-    permission_classes = []
+    # permission_classes = []
 
 class UserViewSet(viewsets.ModelViewSet):
     queryset = User.objects.all()
     serializer_class=UserSerializer
-    permission_classes = []
+    # permission_classes = []
 
 class UserDetailsViewSet(viewsets.ModelViewSet):
     queryset = UserDetails.objects.all()
     serializer_class=UserDetailsSerializer
-    permission_classes = []
+    # permission_classes = []
 
 class ProjectViewSet(viewsets.ModelViewSet):
     queryset = Project.objects.all()
     serializer_class=ProjectSerializer
-    permission_classes = []
+    # permission_classes = []
