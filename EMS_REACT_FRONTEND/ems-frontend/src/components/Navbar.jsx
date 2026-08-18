@@ -1,6 +1,13 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function Navbar() {
+  const navigate = useNavigate(); //create navigate variable
+  const logout = () => {
+    localStorage.removeItem("access");
+    localStorage.removeItem("refresh");
+    navigate("/");
+  };
+
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
       <div className="container">
@@ -9,21 +16,12 @@ function Navbar() {
         </Link>
       </div>
       <div className="navbar-nav">
-        <Link className="nav-link" to="/dashboard">
+        <Link className="btn btn-secondary me-2" to="/dashboard">
           Dashboard
         </Link>
-        <Link className="nav-link" to="/departments">
-          Departments
-        </Link>
-        <Link className="nav-link" to="/employees">
-          Employees
-        </Link>
-        <Link className="nav-link" to="/projects">
-          Projects
-        </Link>
-        <Link className="nav-link" to="/userdetails">
-          UserDetails
-        </Link>
+        <button className="btn btn-danger" onClick={logout}>
+          Logout
+        </button>
       </div>
     </nav>
   );

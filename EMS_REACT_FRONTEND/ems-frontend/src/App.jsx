@@ -6,19 +6,63 @@ import Dashboard from "./pages/Dashboard";
 import ProjectsList from "./pages/ProjectsList";
 import UserDetailsList from "./pages/UserDetailsList";
 import NotFound from "./pages/NotFound";
-import Navbar from "./components/Navbar";
+import ProtectedRoute from "./components/ProtectedRoute";
+import Layout from "./components/Layout";
 
 function App() {
   return (
     <BrowserRouter>
-      <Navbar />
       <Routes>
         <Route path="/" element={<Login />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/departments" element={<DepartmentList />} />
-        <Route path="/employees" element={<EmployeeList />} />
-        <Route path="/projects" element={<ProjectsList />} />
-        <Route path="/userdetails" element={<UserDetailsList />} />
+        <Route
+          element={
+            <ProtectedRoute>
+              <Layout />
+            </ProtectedRoute>
+          }
+        >
+          // below onces r the child route that comes in outlet
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/departments"
+            element={
+              <ProtectedRoute>
+                <DepartmentList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/employees"
+            element={
+              <ProtectedRoute>
+                <EmployeeList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/projects"
+            element={
+              <ProtectedRoute>
+                <ProjectsList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/userdetails"
+            element={
+              <ProtectedRoute>
+                <UserDetailsList />
+              </ProtectedRoute>
+            }
+          />
+        </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

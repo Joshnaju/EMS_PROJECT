@@ -9,7 +9,12 @@ const api = axios.create({
 //write an interceptor to automatically include the access token along
 //with the request that is send to the server
 //the request interceptor will run before the request is being sent
+
 api.interceptors.request.use((config) => {
+  // Don't attach token for login
+  if (config.url === "login/") {
+    return config;
+  }
   //read token from local storage
   const token = localStorage.getItem("access");
   // if we got token, then attach it as the authorization header
