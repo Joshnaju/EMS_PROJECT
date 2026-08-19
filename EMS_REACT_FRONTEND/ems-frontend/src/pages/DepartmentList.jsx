@@ -40,6 +40,7 @@ function DepartmentList() {
   }, [])
 
   return (
+    // React Fragment
     <>
       <h2>Departments</h2>
       {loading && <div className="alert alert-info">Loading....</div>}
