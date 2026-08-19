@@ -19,7 +19,10 @@ function Navbar() {
         <Link className="btn btn-secondary me-2" to="/dashboard">
           Dashboard
         </Link>
-        <button className="btn btn-danger" onClick={logout}>
+        <Link className="btn btn-secondary me-2" to="/departments">
+          Departments
+        </Link>
+        <button className="btn btn-danger me-2" onClick={logout}>
           Logout
         </button>
       </div>
