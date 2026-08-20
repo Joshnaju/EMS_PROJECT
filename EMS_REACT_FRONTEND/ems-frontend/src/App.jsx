@@ -8,6 +8,7 @@ import UserDetailsList from "./pages/UserDetailsList";
 import NotFound from "./pages/NotFound";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Layout from "./components/Layout";
+import EmployeeForm from "./pages/EmployeeForm";
 
 function App() {
   return (
@@ -59,6 +60,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <UserDetailsList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/employees/add"
+            element={
+              <ProtectedRoute>
+                <EmployeeForm />
               </ProtectedRoute>
             }
           />
