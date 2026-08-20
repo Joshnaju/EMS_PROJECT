@@ -4,6 +4,10 @@ export const getEmployees = () => {
   return api.get("employees/");
 };
 
+export const getEmployee = (id) => {
+  return api.get(`employees/${id}/`);
+};
+
 export const addEmployee = (employee) => {
   return api.post("employees/", employee);
 };

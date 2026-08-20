@@ -1,9 +1,8 @@
 import { useState, useEffect } from "react";
 import { getDepartments } from "../services/departmentService";
-import { addEmployee } from "../services/employeeService";
-import { useNavigate } from "react-router-dom";
+import { addEmployee, updateEmployee } from "../services/employeeService";
 
-function EmployeeForm() {
+function EmployeeForm({ employeeToEdit, onSaved }) {
     const [EmployeeName, setEmployeeName] = useState("");
     const [DepartmentId, setDepartmentId] = useState("");
     const [Designation, setDesignation] = useState("");
@@ -13,7 +12,6 @@ function EmployeeForm() {
     const [departments, setDepartments] = useState([]); // for dropdown
     // eslint-disable-next-line no-unused-vars
     const [error, setError] = useState("");
-    const navigate = useNavigate();
 
     const loadDepartments = async () => {
         try {
@@ -38,10 +36,19 @@ function EmployeeForm() {
                 DepartmentId: Number(DepartmentId),
                 IsActive: IsActive
             }
-            console.log("employee::::", employee);
-            const response = await addEmployee(employee);
-            if (response.data) {
-                navigate("/employees");
+
+            if (employeeToEdit) {
+                await updateEmployee(employeeToEdit.EmployeeId, employee);
+            }
+            else {
+                const response = await addEmployee(employee);
+                if (response.data) {
+                    console.log("::Employee added successfully::");
+                }
+            }
+
+            if (onSaved) {
+                onSaved(); //call the fun to inform parent that saving is done
             }
         } catch (error) {
             console.error(error);
@@ -54,9 +61,21 @@ function EmployeeForm() {
         loadDepartments();
     }, []);
 
+    useEffect(() => {
+        if (employeeToEdit) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+            setEmployeeName(employeeToEdit.EmployeeName);
+            setDepartmentId(employeeToEdit.DepartmentId);
+            setDateOfJoining(employeeToEdit.DateOfJoining);
+            setDesignation(employeeToEdit.Designation);
+            setContact(employeeToEdit.Contact);
+            setIsActive(employeeToEdit.IsActive);
+        }
+    }, [employeeToEdit]);
+
     return (
         <div className="card mb-4 p-3">
-            <h4>Add Employee</h4>
+            <h4>{employeeToEdit ? "Edit" : "Add"} Employee</h4>
             <div className="mb-3">
                 <label className="form-label">Employee Name</label>
                 <input
@@ -121,7 +140,7 @@ function EmployeeForm() {
                 <label className="form-label">Is Active</label>
             </div>
             <button className="btn btn-primary" onClick={saveEmployee}>
-                Save Employee
+                {employeeToEdit ? "Update" : "Save"}   Employee
             </button>
         </div>
     );
