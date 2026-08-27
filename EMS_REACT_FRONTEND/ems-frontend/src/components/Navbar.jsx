@@ -25,6 +25,9 @@ function Navbar() {
         <Link className="btn btn-secondary me-2" to="/employees">
           Employees
         </Link>
+        <Link className="btn btn-secondary me-2" to="/projects">
+          Projects
+        </Link>
         <button className="btn btn-danger me-2" onClick={logout}>
           Logout
         </button>

@@ -3,7 +3,7 @@ import Login from "./pages/Login";
 import DepartmentList from "./pages/DepartmentList";
 import EmployeeList from "./pages/EmployeeList";
 import Dashboard from "./pages/Dashboard";
-import ProjectsList from "./pages/ProjectsList";
+import ProjectList from "./pages/ProjectList";
 import UserDetailsList from "./pages/UserDetailsList";
 import NotFound from "./pages/NotFound";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -52,7 +52,7 @@ function App() {
             path="/projects"
             element={
               <ProtectedRoute>
-                <ProjectsList />
+                <ProjectList />
               </ProtectedRoute>
             }
           />
