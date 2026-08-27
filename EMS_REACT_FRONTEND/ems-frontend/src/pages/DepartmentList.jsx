@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
-import { getDepartments, deleteDepartment } from "../services/departmentService"
+import {
+  getDepartments,
+  deleteDepartment,
+} from "../services/departmentService";
 import DepartmentForm from "./DepartmentForm";
 
 function DepartmentList() {
@@ -10,18 +13,16 @@ function DepartmentList() {
 
   const loadDepartments = async () => {
     try {
-      const response = await getDepartments()
+      const response = await getDepartments();
       if (response) {
-        setDepartments(response.data)
+        setDepartments(response.data);
       }
+    } catch {
+      setError("Unable to load departments");
+    } finally {
+      setLoading(false);
     }
-    catch {
-      setError("Unable to load departments")
-    }
-    finally {
-      setLoading(false)
-    }
-  }
+  };
 
   const handleDelete = async (id) => {
     const confirmed = window.confirm("Do u want to delete department?");
@@ -29,15 +30,15 @@ function DepartmentList() {
       return;
     }
 
-    await deleteDepartment(id)
+    await deleteDepartment(id);
     loadDepartments();
-  }
+  };
 
   useEffect(() => {
     // ooks/set-state-in-effect
     // eslint-disable-next-line react-hooks/set-state-in-effect
     loadDepartments();
-  }, [])
+  }, []);
 
   return (
     // React Fragment
@@ -59,18 +60,28 @@ function DepartmentList() {
               <td>{department.DepartmentId}</td>
               <td>{department.DepartmentName}</td>
               <td>
-                <button className="btn btn-warning btn-sm" onClick={() => setDepartmentToEdit(department)}>Edit</button>
-                <button className="btn btn-danger btn-sm ms-2" onClick={() => handleDelete(department.DepartmentId)}>Delete</button>
+                <button
+                  className="btn btn-warning btn-sm"
+                  onClick={() => setDepartmentToEdit(department)}
+                >
+                  Edit
+                </button>
+                <button
+                  className="btn btn-danger btn-sm ms-2"
+                  onClick={() => handleDelete(department.DepartmentId)}
+                >
+                  Delete
+                </button>
               </td>
             </tr>
           ))}
-
         </tbody>
       </table>
       <DepartmentForm
         departmentToEdit={departmentToEdit}
         setDepartmentToEdit={setDepartmentToEdit}
-        loadDepartments={loadDepartments} />
+        loadDepartments={loadDepartments}
+      />
     </>
   );
 }

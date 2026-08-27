@@ -71,7 +71,10 @@ function EmployeeList() {
               <td>{employee.DateOfJoining}</td>
               <td>{employee.IsActive ? "Yes" : "No"}</td>
               <td>
-                <Link to={`/employees/edit/${employee.EmployeeId}`} className="btn btn-warning btn-sm">
+                <Link
+                  to={`/employees/edit/${employee.EmployeeId}`}
+                  className="btn btn-warning btn-sm"
+                >
                   Edit
                 </Link>
                 <button
