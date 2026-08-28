@@ -2,6 +2,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { getEmployee } from "../services/employeeService";
 import { useEffect, useState } from "react";
 import EmployeeForm from "./EmployeeForm";
+import Spinner from "../components/Spinner";
 
 function EmployeeEdit() {
   const { id } = useParams();
@@ -26,7 +27,8 @@ function EmployeeEdit() {
   }, [id]);
 
   if (!employee) {
-    return <p>Loading Employee Details...</p>;
+    return <Spinner />;
+    // return <p>Loading Employee Details...</p>;
   }
   return (
     <div>

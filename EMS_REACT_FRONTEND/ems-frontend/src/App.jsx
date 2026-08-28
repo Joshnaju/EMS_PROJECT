@@ -10,6 +10,8 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Layout from "./components/Layout";
 import EmployeeEdit from "./pages/EmployeeEdit";
 import EmployeeAdd from "./pages/EmployeeAdd";
+import ProjectEdit from "./pages/ProjectEdit";
+import ProjectAdd from "./pages/ProjectAdd";
 
 function App() {
   return (
@@ -77,6 +79,22 @@ function App() {
             element={
               <ProtectedRoute>
                 <EmployeeEdit />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/projects/add"
+            element={
+              <ProtectedRoute>
+                <ProjectAdd />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/projects/edit/:id"
+            element={
+              <ProtectedRoute>
+                <ProjectEdit />
               </ProtectedRoute>
             }
           />
